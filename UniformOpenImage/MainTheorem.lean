@@ -1,19 +1,17 @@
 /-
-Main Theorems:
-  1. Uniform Higher-Dimensional Frey–Mazur Conjecture (`FreyMazur.uniform_higher_dim_frey_mazur`)
-  2. Uniform Higher-Dimensional Irreducibility (`FreyMazur.uniform_higher_dim_irreducibility`)
-  3. Uniform Pairwise & Projective Mod-`p` Independence for Elliptic Curves (`uniform_pairwise_SL2_surj`)
-  4. Uniform `k`-Independent & Curve-Independent Adelic Open Image Theorem for Arbitrary
-     (Finite & Infinite) Products of Non-CM, Pairwise Non-`K̄`-Isogenous Elliptic Curves:
-       - Theorem A: Mod-`p` joint surjectivity onto `∏_{i ∈ F} SL₂(𝔽_p)` over `K(ζ_p)` and `K^ab`
-       - Theorem B: Full determinant-fibered `GL₂(𝔽_p)` product surjectivity over `K` (`p ∤ discr K`)
-       - Theorem C: Multi-prime prime-power surjectivity over `K^ab` onto
+Main Theorems (conditional on `SerreUniformityQuestion.StrongUniformity` and
+`AbelianUniformBounds.Galois`, plus the standard elliptic-curve bridge `EllipticFamilyData`):
+  1. Uniform Pairwise & Projective Mod-`p` Independence for Elliptic Curves (`uniform_pairwise_SL2_surj`)
+  2. Uniform `k`-Independent & Curve-Independent Large-Prime (`p > B(d)`) Adelic `SL₂` Surjectivity
+     for Arbitrary (Finite & Infinite) Products of Non-CM, Pairwise Non-`K̄`-Isogenous Elliptic Curves:
+       - Theorem 2A: Mod-`p` joint surjectivity onto `∏_{i ∈ F} SL₂(𝔽_p)` over `K(ζ_p)` and `K^ab`
+       - Theorem 2B: Full determinant-fibered `GL₂(𝔽_p)` product surjectivity over `K` (`p ∤ discr K`)
+       - Theorem 2C: Multi-prime prime-power surjectivity over `K^ab` onto
                     `∏_{i ∈ F} ∏_{p ∈ Q} SL₂(ℤ / p^r ℤ)`
-       - Theorem D: Global Infinite-Product Adelic Surjectivity of `Gal(K̄ / K^ab)` onto
+       - Theorem 2D: Global Infinite-Product Large-Prime Adelic Surjectivity of `Gal(K̄ / K^ab)` onto
                     `∏_{i ∈ I} ∏_{p > B(d)} SL₂(ℤ_[p])`
 
-All theorems derive directly from `constantterm/gln`'s `SerreUniformityQuestion.StrongUniformity`
-and `AbelianUniformBounds.Galois` with zero `sorry`s and zero custom axioms.
+All theorems derive with zero `sorry`s and zero custom axioms.
 -/
 
 import Mathlib.FieldTheory.Galois.Profinite
@@ -505,7 +503,7 @@ lemma galAb_le_ker_χCycMod (hI : Nonempty I) (p : ℕ) [Fact p.Prime] :
   change Units.map PadicInt.toZMod.toMonoidHom (E.χCycAdic p γ) = 1
   rw [h, map_one]
 
-/-! ### 4. Theorem 3: Uniform Pairwise `SL₂ × SL₂` Independence (via Projective Frey–Mazur) -/
+/-! ### 4. Theorem 1: Uniform Pairwise `SL₂ × SL₂` Independence (via Quadratic-Twist Descent) -/
 
 /-- **Uniform Pairwise `SL₂(𝔽_p) × SL₂(𝔽_p)` Independence**:
 Assuming `SerreUniformityQuestion.StrongUniformity` and `AbelianUniformBounds.Galois`,
@@ -598,16 +596,16 @@ theorem uniform_pairwise_SL2_surj
         _ = M⁻¹.1 *ᵥ (M.1 *ᵥ u) := (Matrix.mulVec_mulVec u M⁻¹.1 M.1).symm
         _ = 0 := by rw [hMu0, Matrix.mulVec_zero]
     rw [hu0, h0i]
-  -- Apply Theorem 1 (Uniform Higher-Dimensional Frey–Mazur) at g = 1, degree 2*d!
+  -- Apply finite-kernel lift at g = 1, degree 2*d!
   obtain ⟨⟨f, hfin, _⟩, _⟩ := uniform_higher_dim_frey_mazur hGalois
     (E.av i L hKL) (E.av j L hKL) hdeg_L (E.av_dim i L hKL) (E.av_dim j L hKL)
     (Fact.out : p.Prime) (abelian_bound_lt_of_uniformThreshold_lt hp)
     φ hφ_hom hφ_gal hφ_inj (E.hFinKer i j L hKL p)
   exact E.hNonIsog hij L hKL ⟨f, hfin⟩
 
-/-! ### 5. Theorem 4A: Uniform Mod-`p` Joint `SL₂` Surjectivity over `K(ζ_p)` and `K^ab` -/
+/-! ### 5. Theorem 2A: Uniform Mod-`p` Joint `SL₂` Surjectivity over `K(ζ_p)` and `K^ab` -/
 
-/-- **Theorem 4A (Mod-`p` Joint Surjectivity over `K(ζ_p)`)**:
+/-- **Theorem 2A (Mod-`p` Joint Surjectivity over `K(ζ_p)`)**:
 For EVERY finite subset `F : Finset I` (arbitrary size `k = |F|`) and EVERY prime
 `p > uniformThreshold d`, the joint mod-`p` map from `ker(χ_cyc,p) = Gal(ℚ̄ / K(ζ_p))` to
 `∏_{i ∈ F} SL₂(𝔽_p)` is **surjective**! -/
@@ -633,7 +631,7 @@ theorem uniform_joint_SL2_mod_p_ker_surj
     obtain ⟨s, hs, hs1, hs2⟩ := E.uniform_pairwise_SL2_surj hSerre hGalois hd hij' hp g₁ g₂
     exact ⟨⟨Φ ⟨s, hs⟩, ⟨⟨s, hs⟩, rfl⟩⟩, Prod.ext (Subtype.ext hs1) (Subtype.ext hs2)⟩
 
-/-- **Theorem 4A' (Mod-`p` Joint Surjectivity over `K^ab`)**:
+/-- **Theorem 2A' (Mod-`p` Joint Surjectivity over `K^ab`)**:
 Even after restricting to `[Gal(ℚ̄ / K), Gal(ℚ̄ / K)]` (and hence to `Gal(ℚ̄ / K^ab)`),
 the joint mod-`p` representation onto `∏_{i ∈ F} SL₂(𝔽_p)` remains **surjective**! -/
 theorem uniform_joint_SL2_mod_p_commutator_surj
@@ -693,9 +691,9 @@ theorem uniform_joint_SL2_mod_p_commutator_surj
       _ = ((E.ρMod i.1 p s⁻¹).1 * (y i).1) * ((y i)⁻¹ : SL(2, ZMod p)).1 := (Matrix.mul_assoc _ _ _).symm
       _ = ((y i)⁻¹ : SL(2, ZMod p)).1 := by rw [hmul, Matrix.one_mul]
 
-/-! ### 6. Theorem 4B: Full Determinant-Fibered `GL₂(𝔽_p)` Product Surjectivity over `K` -/
+/-! ### 6. Theorem 2B: Full Determinant-Fibered `GL₂(𝔽_p)` Product Surjectivity over `K` -/
 
-/-- **Theorem 4B (Uniform Full Determinant-Fibered `GL₂(𝔽_p)` Product Surjectivity over `K`)**:
+/-- **Theorem 2B (Uniform Full Determinant-Fibered `GL₂(𝔽_p)` Product Surjectivity over `K`)**:
 For EVERY finite subset `F : Finset I` and EVERY prime `p > uniformThreshold d` unramified in `K`
 (`¬ (p : ℤ) ∣ discr K`), the joint mod-`p` representation `Gal(ℚ̄ / K) → ∏_{i ∈ F} GL₂(𝔽_p)`
 surjects onto the **entire** determinant-fibered product
@@ -728,7 +726,7 @@ theorem uniform_joint_GL2_fibered_surj
             Matrix.det_one]
         rw [E.det_ρMod i.1 p s₀] at hdet_inv
         rwa [mul_comm]⟩
-    -- Step 3: By Theorem 4A, pick t ∈ ker(χ_cyc,p) matching hSL on all of F!
+    -- Step 3: By Theorem 2A, pick t ∈ ker(χ_cyc,p) matching hSL on all of F!
     obtain ⟨⟨t, ht⟩, ht_eq⟩ := E.uniform_joint_SL2_mod_p_ker_surj hSerre hGalois hd F hp hSL
     refine ⟨t * s₀, fun i => ?_⟩
     rw [map_mul]
@@ -738,14 +736,14 @@ theorem uniform_joint_GL2_fibered_surj
     rw [hti, mul_assoc, inv_mul_cancel, mul_one]
   · refine ⟨1, fun i => absurd ⟨i.1, i.2⟩ hF⟩
 
-/-! ### 7. Theorem 4C & Theorem 4D: Multi-Prime Prime-Power & Global Infinite Adelic Surjectivity -/
+/-! ### 7. Theorem 2C & Theorem 2D: Multi-Prime Prime-Power & Global Infinite Large-Prime Adelic Surjectivity -/
 
 /-- The set of all primes exceeding the uniform threshold `B(d)`. -/
 def LargePrimes (d : ℕ) : Set ℕ := {p : ℕ | uniformThreshold d < p ∧ p.Prime}
 
 instance instFactPrimeLargePrimes (d : ℕ) (p : LargePrimes d) : Fact p.1.Prime := ⟨p.2.2⟩
 
-/-- **Theorem 4C (Uniform Multi-Prime Prime-Power Surjectivity over `K^ab`)**:
+/-- **Theorem 2C (Uniform Multi-Prime Prime-Power Surjectivity over `K^ab`)**:
 For EVERY finite subset of curves `F : Finset I`, EVERY finite set of primes
 `Q : Finset (LargePrimes d)`, and EVERY exponent `r ≥ 1`, the simultaneous mod-`p^r`
 representation of `Gal(ℚ̄ / K^ab)` onto `∏_{i ∈ F} ∏_{p ∈ Q} SL₂(ℤ / p^r ℤ)` is **surjective**! -/
@@ -774,7 +772,7 @@ theorem uniform_multi_prime_pow_surj
   -- Step 1: Mod-p image (Ψ.range).map redAll equals ⊤ via ribet_SL2_pi!
   have hModP_top : Ψ.range.map redAll = ⊤ := by
     apply ribet_SL2_pi pFn hp5 (Ψ.range.map redAll)
-    · -- Single-coordinate surjectivity from Theorem 4A' (commutator ≤ galAb)!
+    · -- Single-coordinate surjectivity from Theorem 2A' (commutator ≤ galAb)!
       intro x g
       obtain ⟨s, hsComm, hsg⟩ :=
         E.uniform_joint_SL2_mod_p_commutator_surj hSerre hGalois hd {x.1.1} x.2.1.2.1
@@ -849,7 +847,7 @@ lemma continuous_adelicRepAb (hI : Nonempty I) (d : ℕ) :
   refine continuous_pi fun a => continuous_pi fun b => ?_
   exact (E.hCont i p.1 a b).comp continuous_subtype_val
 
-/-- **Theorem 4D (Crown Jewel — Global Uniform Infinite-Product Adelic Open Image Theorem)**:
+/-- **Theorem 2D (Global Uniform Infinite-Product Large-Prime Adelic Surjectivity Theorem)**:
 Assuming `constantterm/gln`'s `SerreUniformityQuestion.StrongUniformity` and
 `AbelianUniformBounds.Galois`:
 

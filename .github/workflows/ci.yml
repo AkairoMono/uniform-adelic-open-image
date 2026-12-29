@@ -1,0 +1,89 @@
+name: Lean 4 CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Show Lean toolchain
+        run: |
+          cat lean-toolchain
+          lean --version
+
+      - name: Fetch Mathlib prebuilt cache
+        run: lake exe cache get
+
+      - name: Build UniformOpenImage
+        run: lake build UniformOpenImage
+
+      - name: Scan for forbidden keywords (sorry, admit, custom axiom, unsafe, native_decide)
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          forbidden = re.compile(r'^\s*(?:private\s+|protected\s+)?(axiom\b|unsafe\b)|\b(sorry|admit|native_decide)\b')
+          errors = []
+          files = list(pathlib.Path("UniformOpenImage").rglob("*.lean")) + [pathlib.Path("UniformOpenImage.lean")]
+          for path in sorted(files):
+              text = path.read_text(encoding="utf-8")
+              # Strip block comments /- ... -/ and line comments -- ...
+              clean = re.sub(r'/-.*?-/', '', text, flags=re.S)
+              for lineno, line in enumerate(clean.splitlines(), 1):
+                  code = re.sub(r'--.*', '', line)
+                  if forbidden.search(code):
+                      errors.append(f"{path}:{lineno}: {line.strip()}")
+          if errors:
+              print("Forbidden construct(s) found:")
+              for e in errors:
+                  print("  ", e)
+              sys.exit(1)
+          print(f"Scanned {len(files)} Lean files: 0 sorry, 0 admit, 0 custom axiom, 0 unsafe, 0 native_decide.")
+          EOF
+
+      - name: Verify #print axioms (only standard Lean axioms allowed)
+        run: |
+          lake env lean UniformOpenImage/AxiomsCheck.lean > axioms.log
+          cat axioms.log
+          python3 - <<'EOF'
+          import pathlib, re, sys
+
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          log = pathlib.Path("axioms.log").read_text(encoding="utf-8")
+          checked = 0
+          bad = []
+          for m in re.finditer(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log, flags=re.S):
+              checked += 1
+              thm = m.group(1)
+              axioms = {a.strip() for a in m.group(2).split(",") if a.strip()}
+              extra = axioms - allowed
+              if extra:
+                  bad.append(f"{thm}: disallowed axioms {sorted(extra)}")
+          for m in re.finditer(r"'([^']+)' does not depend on any axioms", log):
+              checked += 1
+          expected = sum(
+              1 for l in pathlib.Path("UniformOpenImage/AxiomsCheck.lean").read_text(encoding="utf-8").splitlines()
+              if l.strip().startswith("#print axioms ")
+          )
+          if checked != expected:
+              print(f"ERROR: expected {expected} axiom reports, found {checked}")
+              sys.exit(1)
+          if bad:
+              print("ERROR: disallowed axioms detected:")
+              for b in bad:
+                  print("  ", b)
+              sys.exit(1)
+          print(f"Verified all {checked} theorems use only standard axioms {sorted(allowed)}.")
+          EOF

@@ -24,7 +24,6 @@ import UniformOpenImage
 
 #print axioms UniformOpenImage.FreyMazur.uniform_mod_p_tate_lift
 #print axioms UniformOpenImage.FreyMazur.uniform_higher_dim_frey_mazur
-#print axioms UniformOpenImage.FreyMazur.uniform_higher_dim_irreducibility
 #print axioms UniformOpenImage.FreyMazur.quadratic_twist_descent_of_not_pair_surj
 
 #print axioms UniformOpenImage.MainTheorem.EllipticFamilyData.uniform_pairwise_SL2_surj

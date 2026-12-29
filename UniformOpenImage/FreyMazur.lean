@@ -1,9 +1,11 @@
 /-
-Uniform Higher-Dimensional Frey–Mazur Conjecture, Uniform Higher-Dimensional Irreducibility
-(Mazur Isogeny Theorem for `End_K(A) = ℤ`), and Quadratic-Twist Projective Descent for
-Elliptic Curves, derived directly from `constantterm/gln`'s `AbelianUniformBounds.Galois`.
+Helper corollaries of `constantterm/gln`'s `AbelianUniformBounds.Galois` (mod-`p` Tate lifting and
+finite-kernel descent; note that uniform higher-dimensional Frey–Mazur already appears as
+`AbelianUniformBounds.Congruent` in `constantterm/gln`, and elliptic Frey–Mazur in
+`AndrewVSutherland/alpoge-anon-claude`) together with **Quadratic-Twist Projective Descent** for
+pairs of elliptic-curve Galois representations.
 
-Every theorem is sorry-free and custom-axiom-free.
+Every lemma and theorem is sorry-free and custom-axiom-free.
 -/
 
 import Mathlib.FieldTheory.Galois.Basic
@@ -30,7 +32,7 @@ noncomputable def restrictGround {K L : Ground} (hKL : K ≤ L) (s : Algebraic �
     (s : Algebraic ≃ₐ[L] Algebraic) (x : Algebraic) :
     restrictGround hKL s x = s x := rfl
 
-/-! ### 1. Uniform Mod-`p` Tate Lift & Higher-Dimensional Frey–Mazur Conjecture -/
+/-! ### 1. Helper Corollaries of `AbelianUniformBounds.Galois`: Mod-`p` Lift & Finite-Kernel Descent -/
 
 private lemma onTorsion_map_one {K : Ground} {A B : AbelianVariety K} {n : ℕ}
     {φ : Geo A → Geo B} (hφ : OnTorsion n φ) : φ 1 = 1 := by
@@ -86,16 +88,12 @@ theorem uniform_mod_p_tate_lift
   have hord1 : orderOf (φ P) = 1 := Nat.dvd_one.mp hdvd1
   exact hinj P hPp (orderOf_eq_one_iff.mp hord1)
 
-/-- **Theorem 1 (Uniform Higher-Dimensional Frey–Mazur Conjecture for Abelian Varieties)**:
-Assuming `AbelianUniformBounds.Galois` and the standard characteristic-zero criterion that a
-morphism of abelian varieties with trivial `p`-torsion kernel has finite kernel:
-For all `g, d`, every number field `K` with `[K : ℚ] ≤ d`, every pair of abelian varieties
-`A, B / K` of dimension `≤ g`, and every prime `p > bound g d`, any injective `G_K`-equivariant
-homomorphism `φ : A[p] ↪ B[p]` (in particular, `A[p] ≅_{G_K} B[p]`) implies:
-  1. There exists a `K`-morphism `f : A → B` with finite kernel AND trivial `p`-torsion kernel
-     (hence a `K`-isogeny of degree coprime to `p` when `dim A = dim B`);
-  2. There exists a `K`-morphism `f₀ : A → B` whose kernel has cardinality `≤ bound g d`
-     (a uniformly bounded `K`-isogeny). -/
+/-- **Helper Corollary (Finite-Kernel Lift from `AbelianUniformBounds.Galois`)**:
+Direct consequence of `AbelianUniformBounds.Tate` and `AbelianUniformBounds.IsogenyBounds`
+(under the standard characteristic-zero finite-kernel criterion `hFinKer`), used below in
+`MainTheorem.EllipticFamilyData.uniform_pairwise_SL2_surj` at dimension `g = 1` and degree `2d`.
+(Note: a stronger prime-free statement already appears as `AbelianUniformBounds.Congruent` in
+`constantterm/gln`.) -/
 theorem uniform_higher_dim_frey_mazur
     (hGalois : AbelianUniformBounds.Galois)
     {g d : ℕ} {K : Ground} [NumberField K]
@@ -120,58 +118,7 @@ theorem uniform_higher_dim_frey_mazur
   have hIso : IsogenyBounds (bound g d) A B := (hGalois g d K A B hd hA hB).1
   exact ⟨⟨f, hfin, htriv⟩, hIso.1 ⟨f, hfin⟩⟩
 
-/-! ### 2. Uniform Higher-Dimensional Irreducibility (Mazur Isogeny Theorem for `End_K(A) = ℤ`) -/
-
-/-- **Theorem 2 (Uniform Higher-Dimensional Irreducibility Conjecture)** — zero extra hypotheses
-beyond `constantterm/gln`'s `AbelianUniformBounds.Galois`!
-For all `g, d`, every number field `K` with `[K : ℚ] ≤ d`, every abelian variety `A / K` of
-dimension `≤ g` with trivial endomorphism ring `End_K(A) = ℤ`, and every prime `p > bound g d`:
-the `p`-torsion `A[p]` is an **irreducible `G_K`-module** (every `G_K`-stable subgroup `H ≤ A[p]`
-is either `{1}` or all of `A[p]`). -/
-theorem uniform_higher_dim_irreducibility
-    (hGalois : AbelianUniformBounds.Galois)
-    {g d : ℕ} {K : Ground} [NumberField K]
-    (A : AbelianVariety K)
-    (hd : finrank ℚ K ≤ d) (hA : A.dimension ≤ g)
-    (hEndZ : ∀ u : A.toGrp ⟶ A.toGrp, ∃ m : ℤ, ∀ P : Geo A, P ≫ u.hom.hom = P ^ m)
-    {p : ℕ} (hp : p.Prime) (hbound : bound g d < p)
-    (H : Subgroup (Geo A))
-    (hH : ∀ P ∈ H, P ^ p = 1 ∧ ∀ s, act s P ∈ H) :
-    H = ⊥ ∨ ∀ P : Geo A, P ^ p = 1 → P ∈ H := by
-  by_cases hbot : H = ⊥
-  · exact Or.inl hbot
-  · right
-    have hSub : Subgroups (bound g d) A := (hGalois g d K A A hd hA hA).2.2.1
-    obtain ⟨_, u, _, _, hu_in, _, hu_fix⟩ := hSub p hp.ne_zero H hH
-    have hfix : ∀ P ∈ H, P ≫ u.hom.hom = P := hu_fix hp hbound
-    obtain ⟨m, hm⟩ := hEndZ u
-    -- Pick a nontrivial point P₀ ∈ H
-    have hex : ∃ P₀ ∈ H, P₀ ≠ 1 := by
-      by_contra hall
-      push Not at hall
-      apply hbot
-      rw [eq_bot_iff]
-      intro P hP
-      exact Subgroup.mem_bot.mpr (hall P hP)
-    obtain ⟨P₀, hP₀H, hP₀ne⟩ := hex
-    haveI : Fact p.Prime := ⟨hp⟩
-    have hP₀p : P₀ ^ p = 1 := (hH P₀ hP₀H).1
-    have hord : orderOf P₀ = p := orderOf_eq_prime hP₀p hP₀ne
-    have hP₀m : P₀ ^ m = P₀ := (hm P₀).symm.trans (hfix P₀ hP₀H)
-    have hP₀sub : P₀ ^ (m - 1) = 1 := by
-      rw [zpow_sub, zpow_one, hP₀m, mul_inv_cancel]
-    have hdvd : (p : ℤ) ∣ (m - 1) := by
-      rw [← hord]
-      exact orderOf_dvd_iff_zpow_eq_one.mpr hP₀sub
-    obtain ⟨k, hk⟩ := hdvd
-    have hmeq : m = 1 + (p : ℤ) * k := by omega
-    intro P hPp
-    have hPm : P ^ m = P := by
-      rw [hmeq, zpow_add, zpow_one, zpow_mul, zpow_natCast, hPp, one_zpow, mul_one]
-    rw [← hPm, ← hm P]
-    exact hu_in P hPp
-
-/-! ### 3. Quadratic-Twist Projective Descent for Pairs of Elliptic-Curve Representations -/
+/-! ### 2. Quadratic-Twist Projective Descent for Pairs of Elliptic-Curve Representations -/
 
 /-- Any sign character `χ : Gal(Algebraic/K) →* (ZMod p)ˣ` (taking values in `{1, -1}`)
 that factors through a finite Galois extension `F/K` becomes trivial over a quadratic
