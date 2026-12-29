@@ -1,10 +1,10 @@
 # Uniform Large-Prime Adelic $\mathrm{SL}_2$ Surjectivity for Arbitrary Products of Elliptic Curves (Lean 4)
 
 [![Lean 4 CI](https://github.com/AkairoMono/uniform-adelic-open-image/actions/workflows/ci.yml/badge.svg)](https://github.com/AkairoMono/uniform-adelic-open-image/actions/workflows/ci.yml)
-[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25766305.svg)](https://doi.org/10.5281/zenodo.25766305)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25767731.svg)](https://doi.org/10.5281/zenodo.25767731)
 [![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25765020.svg)](https://doi.org/10.5281/zenodo.25765020)
 
-> **Paper (Preprint, 17 pp.)**: [**Read PDF**](paper/uniform_adelic_sl2_surjectivity.pdf) · [Typst source](paper/uniform_adelic_sl2_surjectivity.typ) · [Zenodo Preprint (`doi:10.5281/zenodo.25766305`)](https://doi.org/10.5281/zenodo.25766305)
+> **Paper (Preprint v2, 17 pp.)**: [**Read PDF**](paper/uniform_adelic_sl2_surjectivity.pdf) · [Typst source](paper/uniform_adelic_sl2_surjectivity.typ) · [Zenodo Preprint v2 (`doi:10.5281/zenodo.25767731`)](https://doi.org/10.5281/zenodo.25767731) · [Latest (`doi:10.5281/zenodo.25766304`)](https://doi.org/10.5281/zenodo.25766304)
 
 A `sorry`-free, custom-axiom-free **Lean 4** formalization deriving a **$k$-independent and curve-independent uniform large-prime adelic $\mathrm{SL}_2$ surjectivity theorem for arbitrary (finite and infinite) products of non-CM, pairwise non-$\overline{K}$-isogenous elliptic curves**, **conditionally on two statements from [`constantterm/gln`](https://github.com/constantterm/gln)** (at commit `2e2c0bfdd88e`; see also [`AndrewVSutherland/alpoge-anon-claude`](https://github.com/AndrewVSutherland/alpoge-anon-claude)):
 
@@ -78,7 +78,7 @@ We explicitly separate what is taken as hypothesis versus what is formally prove
 
 | File | Contents |
 |---|---|
-| [`paper/uniform_adelic_sl2_surjectivity.pdf`](paper/uniform_adelic_sl2_surjectivity.pdf) | Companion preprint (17 pp., archived at [`doi:10.5281/zenodo.25766305`](https://doi.org/10.5281/zenodo.25766305)) and [Typst source](paper/uniform_adelic_sl2_surjectivity.typ) |
+| [`paper/uniform_adelic_sl2_surjectivity.pdf`](paper/uniform_adelic_sl2_surjectivity.pdf) | Companion preprint v2 (17 pp., archived at [`doi:10.5281/zenodo.25767731`](https://doi.org/10.5281/zenodo.25767731); latest: [`10.5281/zenodo.25766304`](https://doi.org/10.5281/zenodo.25766304)) and [Typst source](paper/uniform_adelic_sl2_surjectivity.typ) |
 | [`UniformOpenImage/GlnStatements.lean`](UniformOpenImage/GlnStatements.lean) | Verbatim `StrongUniformity` & `AbelianUniformBounds.Galois` definitions from `constantterm/gln` |
 | [`UniformOpenImage/SL2Theory.lean`](UniformOpenImage/SL2Theory.lean) | Self-contained theory of $\mathrm{SL}_2(\mathbb{F}_p)$, $\mathrm{PSL}_2(\mathbb{F}_p)$, and $\operatorname{Aut}(\mathrm{PSL}_2(\mathbb{F}_p)) \cong \mathrm{PGL}_2(\mathbb{F}_p)$ |
 | [`UniformOpenImage/SerreLifting.lean`](UniformOpenImage/SerreLifting.lean) | Congruence kernels, solvability, Serre's Lifting Lemma, perfection of $\mathrm{SL}_2(\mathbb{Z}/p^r\mathbb{Z})$ |
