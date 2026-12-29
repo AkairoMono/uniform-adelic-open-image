@@ -257,7 +257,7 @@ whose determinant is the #box[$p$-adic] cyclotomic character $chi_(cyc,p) : GK -
 Serre's celebrated Open Image Theorem #cit("Ser72") proves that for a single non-CM elliptic curve $E \/ K$, the image of the combined adelic representation $GK -> product_p GL2(Zp)$ is open; in particular, $overline(rho)_(E,p)(GK)$ contains $SL2(Fp)$ for all sufficiently large primes $p$ depending on $E$ and $K$.
 Serre's Uniformity Problem asks whether this threshold can be chosen independently of $E$, depending only on the degree $d = [K : bb(Q)]$.
 
-When passing from a single curve to a family ${E_i}_(i in I)$ of non-CM, pairwise non-$Kbar$-isogenous elliptic curves over $K$, Ribet #cit("Rib75") proved that for any finite family of size $k = |I|$, the joint Galois representation has open image in the determinant-fibered product inside $product_(i=1)^k product_p GL2(Zp)$.
+When passing from a single curve to a family ${E_i}_(i in I)$ of non-CM, pairwise non-$Kbar$-isogenous elliptic curves over $K$, Serre #cit("Ser72") (§6) established the open image theorem for pairs ($k = 2$), and Ribet #cit("Rib76") (Lemma 5.2.2, extending the group-theoretic methods developed for modular forms in #cit("Rib75")) provided the finite-product independence framework showing that for any finite family of size $k = |I|$, the joint Galois representation has open image in the determinant-fibered product inside $product_(i=1)^k product_p GL2(Zp)$.
 Subsequent effective results made this quantitative for finite products: Lombardo #cit("Lom16") established unconditional effective bounds (both for the global adelic index and for exceptional primes) depending on the individual curves (via their Faltings heights) and, notably in the index bound, on the number of curves $k$; Mayle and Wang #cit("MW25") established GRH-conditional effective bounds for products of principally polarized abelian varieties (in particular, products of elliptic curves) depending on the conductors of the factors and on $k$.
 
 In this paper, we ask how far uniformity extends once one assumes both single-curve Serre uniformity and uniform Galois isogeny/Tate-lifting bounds for abelian varieties --- specifically, the two statements `SerreUniformityQuestion.StrongUniformity` and `AbelianUniformBounds.Galois` formalized in `constantterm/gln` #cit("Gln26") (see also #cit("Sut26")).
@@ -276,9 +276,9 @@ Let $Qbar$ be a fixed algebraic closure of $bb(Q)$, and for any subfield $K subs
 #hypothesis-box("UB", [Uniform Abelian Variety Bounds (`AbelianUniformBounds.Galois`)])[
   Let $bound : bb(N) times bb(N) -> bb(N)$ be the explicit function defined in `constantterm/gln` by
   $ bound(g, d) := (ack(6, g + 9) dot.c d)^(ack(6, g + 9)), $
-  where $ack$ denotes the Ackermann function. Then for all integers $g, d >= 0$, every number field $K$ with $[K : bb(Q)] <= d$, and all abelian varieties $A, B \/ K$ of dimension at most $g$:
-  + #emph[(Uniform Tate lifting)] There exists a positive integer $N <= bound(g, d)$ such that for every nonzero $n in bb(N)$ and every $GK$-equivariant homomorphism $phi : A[n](Qbar) -> B[n](Qbar)$, there exists a $K$-morphism $f : A -> B$ satisfying $f(P) = [N] phi(P)$ for all $P in A[n](Qbar)$.
-  + #emph[(Uniform isogeny bounds)] Whenever there exists a $K$-morphism $A -> B$ with finite kernel, there exists a $K$-morphism $A -> B$ whose kernel has cardinality at most $bound(g, d)$.
+  where $ack$ denotes the Péter--Robinson Ackermann function (formalized as `Nat.ack` in Mathlib). Then for all integers $g, d >= 0$, every number field $K$ with $[K : bb(Q)] <= d$, and all abelian varieties $A, B \/ K$ of dimension at most $g$:
+  + #emph[(Uniform Tate lifting)] There exists a positive integer $N <= bound(g, d)$ such that for every nonzero $n in bb(N)$ and every $GK$-equivariant homomorphism $phi : A[n](Qbar) -> B[n](Qbar)$, there exists a $K$-morphism of abelian varieties (i.e., a $K$-homomorphism of group schemes) $f : A -> B$ satisfying $f(P) = [N] phi(P)$ for all $P in A[n](Qbar)$.
+  + #emph[(Uniform isogeny bounds)] Whenever there exists a $K$-morphism of abelian varieties $A -> B$ with finite kernel, there exists a $K$-morphism of abelian varieties $A -> B$ whose kernel has cardinality at most $bound(g, d)$.
 ]
 
 #thm-env("Remark", title: [Scope, attribution, and terminology], body-italic: false)[
@@ -291,11 +291,11 @@ Let $Qbar$ be a fixed algebraic closure of $bb(Q)$, and for any subfield $K subs
 To keep the bridge between algebraic geometry and profinite group theory completely transparent (matching the structure `EllipticFamilyData` in our Lean 4 formalization #cit("Aka26")), we record the standard data attached to a family ${E_i}_(i in I)$ of elliptic curves over a number field $K$ with $[K : bb(Q)] <= d$:
 
 + Each $E_i \/ K$ is a smooth non-CM elliptic curve over $K$, and for $i != j$ the curves $E_i$ and $E_j$ are not isogenous over any finite extension $L \/ K$ (i.e., pairwise non-$Kbar$-isogenous).
-+ For each $i in I$ and prime $p$, we are given the continuous #box[$p$-adic] Galois representation $rho_(i,p) : GK -> GL2(Zp)$ (for the Krull topology on $GK$ and the #box[$p$-adic] topology on $GL2(Zp)$), together with a common #box[$p$-adic] cyclotomic character $chi_(cyc,p) : GK -> Zp^times$ satisfying the Weil-pairing determinant identity $det(rho_(i,p)(s)) = chi_(cyc,p)(s)$ for all $s in GK$.
++ For each $i in I$ and prime $p$, we are given the continuous #box[$p$-adic] Galois representation $rho_(i,p) : GK -> GL2(Zp)$ (for the Krull topology on $GK$ and the #box[$p$-adic] topology on $GL2(Zp)$), together with a common #box[$p$-adic] cyclotomic character $chi_(cyc,p) : GK -> Zp^times$ (with mod-$p$ reduction $overline(chi)_(cyc,p) := chi_(cyc,p) mod p : GK -> Fp^times$) satisfying the Weil-pairing determinant identity $det(rho_(i,p)(s)) = chi_(cyc,p)(s)$ for all $s in GK$.
 + The mod-$p$ reduction $overline(rho)_(i,p) = rho_(i,p) mod p : GK -> GL2(Fp)$ realizes the Galois action on $E_(i)[p](Qbar)$ in an $Fp$-basis, and its restriction to $G_L$ for any finite extension $L \/ K$ identifies $E_(i)[p](Qbar)$ with the $p$-torsion of the base-changed $1$-dimensional abelian variety $(E_i)_L \/ L$.
-+ #emph[(Characteristic-zero finite-kernel criterion)] For any finite extension $L \/ K$, any $i, j in I$, and any #box[$L$-morphism] $f : (E_i)_L -> (E_j)_L$, if $ker(f)(Qbar) inter E_(i)[p](Qbar) = {0}$ for some prime $p$, then $ker(f)(Qbar)$ is finite. (In characteristic zero, a morphism between elliptic curves either is zero --- in which case $E_(i)[p] subset.eq ker(f)$ --- or has finite kernel.)
++ #emph[(Characteristic-zero finite-kernel criterion)] For any finite extension $L \/ K$, any $i, j in I$, and any #box[$L$-morphism] of elliptic curves (i.e., an $L$-homomorphism of group schemes) $f : (E_i)_L -> (E_j)_L$, if $ker(f)(Qbar) inter E_(i)[p](Qbar) = {0}$ for some prime $p$, then $ker(f)(Qbar)$ is finite. (In characteristic zero, a homomorphism between elliptic curves either is zero --- in which case $E_(i)[p] subset.eq ker(f)$ --- or has finite kernel.)
 
-Importantly, #emph[none] of the surjectivity, continuity-of-determinant, or finite-Galois factorization conclusions are assumed in this setup: finite-Galois factorization of pairs $(overline(rho)_(i,p), overline(rho)_(j,p))$, continuity of $chi_(cyc,p)$ (when $I != emptyset$), single-curve $SL2$/$GL2$ surjectivity, and surjectivity of $overline(chi)_(cyc,p)$ at unramified primes are all #emph[proved] below.
+Importantly, #emph[none] of the surjectivity, continuity-of-determinant, or finite-Galois factorization conclusions are assumed in this setup: finite-Galois factorization of pairs $(overline(rho)_(i,p), overline(rho)_(j,p))$, continuity of $chi_(cyc,p)$ (when $I != emptyset$), single-curve $SL2$/$GL2$ surjectivity, and surjectivity of $overline(chi)_(cyc,p)$ at unramified primes $p > B(d)$ (when $I != emptyset$) are all #emph[proved] below.
 
 == Statements of the Main Theorems
 
@@ -355,14 +355,14 @@ The proof is organized into five self-contained layers mirroring the modular arc
       box(stroke: 0.5pt + rgb("#23395d"), inset: 6pt, width: 100%, fill: white)[
         *Section 2* (`SL2Theory`) \
         $PSL2(Fp)$ simple ($p >= 5$) \
-        $Aut(PSL2(Fp)) tilde.equiv PGL2(Fp)$ \
+        $Ad : GL2(Fp) arrow.r.twohead Aut(PSL2(Fp))$ \
         Sign-centralizer lemma
       ],
       [$==>$],
       box(stroke: 0.5pt + rgb("#23395d"), inset: 6pt, width: 100%, fill: white)[
         *Section 3* (`FreyMazur`) \
         Quadratic-twist descent \
-        with Hyp. (SU) & (UB) at $2d$ \
+        Hyp. (SU) at $d$, Hyp. (UB) at $2d$ \
         $==>$ *Theorem 1*
       ],
       [$==>$],
@@ -372,7 +372,13 @@ The proof is organized into five self-contained layers mirroring the modular arc
         $==>$ *Theorems 2(A), 2(A'), 2(B)*
       ],
     )
-    #v(6pt)
+    #v(3pt)
+    #align(center)[
+      #text(size: 8.2pt, fill: rgb("#23395d"))[
+        $arrow.b.double$ #h(0.4em) #emph[via Theorem 2(A') & Corollary 4.4] #h(0.4em) $arrow.b.double$
+      ]
+    ]
+    #v(3pt)
     #grid(
       columns: (1fr, auto, 1fr),
       gutter: 8pt,
@@ -508,7 +514,7 @@ We now give a completely elementary proof of the automorphism classification of 
   - If $X^2 = I$, then $tr(X) X = 2 I$. Comparing the $(2,1)$-entries gives $tr(X)(-c) = 0$, hence $tr(X) = 0$; comparing the $(1,1)$-entries then gives $0 = 2$, contradicting $p >= 5$.
   - Therefore $X^2 = -I$, so $tr(X) X = 0$. The $(2,1)$-entry gives $tr(X)(-c) = 0$, hence $2(1 - c) = tr(X) = 0$, forcing $c = 1$ since $2 != 0$ in $Fp$.
 
-  Thus $beta$ fixes both $pi(u_+(1))$ and $pi(u_-(1))$. By Lemma 2.1, these generate $PSL2(Fp)$, so $beta = id$. Hence $alpha = Ad(M)$, completing the proof.
+  Thus $beta$ fixes both $pi(u_+(1))$ and $pi(u_-(1))$. By Lemma 2.1, these generate $PSL2(Fp)$, so $beta = id$. Hence $alpha = Ad(M)$. (Together with Lemma 2.4, which identifies $ker(Ad) = Fp^times I_2$, this shows $PGL2(Fp) tilde.equiv Aut(PSL2(Fp))$.)
 ]
 
 // ============================================================================
@@ -533,14 +539,14 @@ We begin by deriving the two local ingredients needed for Theorem 1 from Hypothe
 ]
 
 #thm-env("Lemma", title: [Helper finite-kernel lift from Hypothesis (UB)])[
-  Assume Hypothesis (UB). Let $g, d >= 0$, let $L$ be a number field with $[L : bb(Q)] <= d$, let $A, B \/ L$ be abelian varieties of dimension at most $g$, and let $p > bound(g, d)$ be a prime. Suppose $phi : A[p](Qbar) -> B[p](Qbar)$ is an injective $G_L$-equivariant homomorphism, and suppose $A, B$ satisfy the characteristic-zero finite-kernel criterion of Section 1.2 (item 4). Then there exists an $L$-morphism $f : A -> B$ with finite kernel.
+  Assume Hypothesis (UB). Let $g, d >= 0$, let $L$ be a number field with $[L : bb(Q)] <= d$, let $A, B \/ L$ be abelian varieties of dimension at most $g$, and let $p > bound(g, d)$ be a prime. Suppose $phi : A[p](Qbar) -> B[p](Qbar)$ is an injective $G_L$-equivariant homomorphism, and suppose $A, B$ satisfy the characteristic-zero finite-kernel criterion of Section 1.2 (item 4). Then there exists an #box[$L$-morphism] of abelian varieties $f : A -> B$ with finite kernel.
 ]
 #proof[
-  By Hypothesis (UB)(1), there exist $1 <= N <= bound(g, d)$ and an $L$-morphism $f : A -> B$ such that $f(P) = [N] phi(P)$ for all $P in A[p](Qbar)$. Since $p > bound(g, d) >= N >= 1$ and $p$ is prime, $gcd(N, p) = 1$. If $P in A[p](Qbar)$ satisfies $f(P) = 0$, then $[N] phi(P) = 0$ and $[p] phi(P) = phi([p] P) = 0$, so $ord(phi(P)) | gcd(N, p) = 1$; hence $phi(P) = 0$ and thus $P = 0$ by injectivity of $phi$. Therefore $ker(f)(Qbar) inter A[p](Qbar) = {0}$, and the finite-kernel criterion implies that $ker(f)(Qbar)$ is finite.
+  By Hypothesis (UB)(1), there exist $1 <= N <= bound(g, d)$ and an #box[$L$-morphism] of abelian varieties $f : A -> B$ such that $f(P) = [N] phi(P)$ for all $P in A[p](Qbar)$. Since $p > bound(g, d) >= N >= 1$ and $p$ is prime, $gcd(N, p) = 1$. If $P in A[p](Qbar)$ satisfies $f(P) = 0$, then $[N] phi(P) = 0$ and $[p] phi(P) = phi([p] P) = 0$, so $ord(phi(P)) | gcd(N, p) = 1$; hence $phi(P) = 0$ and thus $P = 0$ by injectivity of $phi$. Therefore $ker(f)(Qbar) inter A[p](Qbar) = {0}$, and the finite-kernel criterion implies that $ker(f)(Qbar)$ is finite.
 ]
 
 Before stating the quadratic-twist descent proposition, we recall two short group-theoretic lemmas whose full self-contained proofs appear in Section 4 (Lemmas 4.1 and 4.3, which depend only on Section 2 and not on Section 3):
-- #emph[(Goursat's lemma for simple groups, Lemma 4.1)]: any subgroup $I <= Q_1 times Q_2$ of a product of two simple groups projecting surjectively onto both factors is either $Q_1 times Q_2$ or the graph of an isomorphism $alpha : Q_1 tilde.equiv Q_2$.
+- #emph[(Goursat's lemma for simple groups, Lemma 4.1(2))]: any subgroup $J <= Q_1 times Q_2$ of a product of two simple groups projecting surjectively onto both factors is either $Q_1 times Q_2$ or the graph of an isomorphism $alpha : Q_1 tilde.equiv Q_2$.
 - #emph[(Central commutator lifting, Lemma 4.3)]: if $S_1, S_2$ are perfect groups with central subgroups $Z_i <= Z(S_i)$, then any subgroup $Delta <= S_1 times S_2$ surjecting onto $(S_1 \/ Z_1) times (S_2 \/ Z_2)$ equals $S_1 times S_2$.
 
 #thm-env("Proposition", title: [Quadratic-twist projective descent])[
@@ -552,10 +558,10 @@ Before stating the quadratic-twist descent proposition, we recall two short grou
   $ rho_2(s) = M rho_1(s) M^(-1) #h(1.5em) "for all" s in G_L = Gal(Qbar \/ L). $
 ]
 #proof[
-  Let $Delta := im((rho_1, rho_2)|_H) <= SL2(Fp) times SL2(Fp)$, so $Delta != SL2(Fp) times SL2(Fp)$ by hypothesis, and let $I := (pi times pi)(Delta) <= PSL2(Fp) times PSL2(Fp)$. Both projections $I -> PSL2(Fp)$ are surjective because $rho_1(H) = rho_2(H) = SL2(Fp)$.
-  If $I = PSL2(Fp) times PSL2(Fp)$, then since $SL2(Fp)$ is perfect (Lemma 2.1) and $Z = {plus.minus I}$ is central, central commutator lifting (Lemma 4.3) would force $Delta = SL2(Fp) times SL2(Fp)$, contradiction. Hence $I != PSL2(Fp) times PSL2(Fp)$.
+  Let $Delta := im((rho_1, rho_2)|_H) <= SL2(Fp) times SL2(Fp)$, so $Delta != SL2(Fp) times SL2(Fp)$ by hypothesis, and let $J := (pi times pi)(Delta) <= PSL2(Fp) times PSL2(Fp)$. Both projections $J -> PSL2(Fp)$ are surjective because $rho_1(H) = rho_2(H) = SL2(Fp)$.
+  If $J = PSL2(Fp) times PSL2(Fp)$, then since $SL2(Fp)$ is perfect (Lemma 2.1) and $Z = {plus.minus I}$ is central, central commutator lifting (Lemma 4.3) would force $Delta = SL2(Fp) times SL2(Fp)$, contradiction. Hence $J != PSL2(Fp) times PSL2(Fp)$.
 
-  Since $PSL2(Fp)$ is simple (Proposition 2.2), Goursat's lemma for simple groups (Lemma 4.1) implies that $I = graph(alpha)$ for some automorphism $alpha in Aut(PSL2(Fp))$.
+  Since $PSL2(Fp)$ is simple (Proposition 2.2), Goursat's lemma for simple groups (Lemma 4.1(2)) implies that $J = graph(alpha)$ for some automorphism $alpha in Aut(PSL2(Fp))$.
   By Proposition 2.5, there exists $M in GL2(Fp)$ such that $alpha(pi(g)) = pi(M g M^(-1))$ for all $g in SL2(Fp)$. Unpacking $pi(rho_2(h)) = alpha(pi(rho_1(h)))$ gives
   $ rho_2(h) = plus.minus M rho_1(h) M^(-1) #h(1.5em) "for all" h in H. $ <eq:pm-on-H>
 
@@ -594,18 +600,25 @@ Before stating the quadratic-twist descent proposition, we recall two short grou
 
 We now establish the finite-product group-theoretic machinery needed to pass from pairwise surjectivity (Theorem 1) to arbitrary finite products and multi-prime products.
 
-#thm-env("Lemma", title: [Goursat's lemma for simple groups])[
-  Let $Q_1, Q_2$ be simple groups and let $I <= Q_1 times Q_2$ be a subgroup projecting surjectively onto both $Q_1$ and $Q_2$. Then either $I = Q_1 times Q_2$ or there exists a group isomorphism $alpha : Q_1 tilde.equiv Q_2$ such that $I = {(x, alpha(x)) : x in Q_1}$. In particular, if $Q_1 tilde.equiv.not Q_2$, then necessarily $I = Q_1 times Q_2$.
+#thm-env("Lemma", title: [Goursat's lemma and specialization to simple groups])[
+  Let $G_1, G_2$ be groups and let $J <= G_1 times G_2$ be a subgroup projecting surjectively onto both $G_1$ and $G_2$. Set $N_1 := {x in G_1 : (x, 1) in J}$ and $N_2 := {y in G_2 : (1, y) in J}$.
+  + Then $N_1 ⊴ G_1$, $N_2 ⊴ G_2$, and there is a canonical isomorphism $G_1 \/ N_1 tilde.equiv G_2 \/ N_2$ sending $x N_1 |-> y N_2$ whenever $(x, y) in J$.
+  + If in addition $G_1, G_2$ are simple groups, then either $J = G_1 times G_2$ or there exists a group isomorphism $alpha : G_1 tilde.equiv G_2$ such that $J = {(x, alpha(x)) : x in G_1}$. In particular, if $G_1 tilde.equiv.not G_2$, then necessarily $J = G_1 times G_2$.
 ]
 #proof[
-  Let $N_1 = {x in Q_1 : (x, 1) in I}$ and $N_2 = {y in Q_2 : (1, y) in I}$. Because the projections of $I$ onto $Q_1$ and $Q_2$ are surjective, we have $N_1 ⊴ Q_1$ and $N_2 ⊴ Q_2$, and Goursat's lemma gives a canonical isomorphism $Q_1 \/ N_1 tilde.equiv Q_2 \/ N_2$ sending $x N_1 |-> y N_2$ whenever $(x, y) in I$.
-  By simplicity of $Q_2$, either $N_2 = Q_2$ or $N_2 = {1}$.
-  - If $N_2 = Q_2$, then for any $(x, y) in Q_1 times Q_2$, pick $(x, y_0) in I$ by surjectivity onto $Q_1$; since $(1, y_0^(-1) y) in {1} times N_2 subset.eq I$, we obtain $(x, y) = (x, y_0)(1, y_0^(-1) y) in I$, so $I = Q_1 times Q_2$.
-  - If $N_2 = {1}$, then $Q_1 \/ N_1 tilde.equiv Q_2$ is nontrivial (as simple groups are nontrivial), so $N_1 != Q_1$, forcing $N_1 = {1}$ by simplicity of $Q_1$. Hence for each $x in Q_1$ there is a unique $y = alpha(x) in Q_2$ with $(x, y) in I$, defining an isomorphism $alpha : Q_1 tilde.equiv Q_2$ with $I = graph(alpha)$.
+  (1) For any $x in N_1$ and $g in G_1$, surjectivity of $J -> G_1$ gives $(g, h) in J$, whence $(g x g^(-1), 1) = (g, h)(x, 1)(g, h)^(-1) in J$; thus $N_1 ⊴ G_1$, and symmetrically $N_2 ⊴ G_2$.
+  For $(x, y), (x', y') in J$, we have
+  $ x^(-1) x' in N_1 <==> (x^(-1) x', 1) in J <==> (1, y^(-1) y') in J <==> y^(-1) y' in N_2, $
+  where the middle equivalence multiplies by $(x^(-1) x', y^(-1) y')^(-1) in J$.
+  Hence the rule $psi(x N_1) := y N_2$ (for any $(x, y) in J$) is a well-defined injective map $G_1 \/ N_1 -> G_2 \/ N_2$; it is a homomorphism because $J$ is a subgroup, and surjective because $J -> G_2$ is surjective.
+
+  (2) Assume now that $G_1, G_2$ are simple. By simplicity of $G_2$, either $N_2 = G_2$ or $N_2 = {1}$.
+  - If $N_2 = G_2$, then for any $(x, y) in G_1 times G_2$, pick $(x, y_0) in J$ by surjectivity onto $G_1$; since $(1, y_0^(-1) y) in {1} times N_2 subset.eq J$, we obtain $(x, y) = (x, y_0)(1, y_0^(-1) y) in J$, so $J = G_1 times G_2$.
+  - If $N_2 = {1}$, then $G_1 \/ N_1 tilde.equiv G_2$ is nontrivial (as simple groups are nontrivial), so $N_1 != G_1$, forcing $N_1 = {1}$ by simplicity of $G_1$. Hence for each $x in G_1$ there is a unique $y = alpha(x) in G_2$ with $(x, y) in J$, defining an isomorphism $alpha : G_1 tilde.equiv G_2$ with $J = graph(alpha)$.
   This establishes the dichotomy, and the final assertion follows immediately.
 ]
 
-#thm-env("Proposition", title: [Ribet's lemma for finite products of non-abelian simple groups])[
+#thm-env("Proposition", title: [Ribet's lemma for finite products of non-abelian simple groups; cf. #cit("Rib76"), Lemma 5.2.2])[
   Let $Q_1, dots, Q_n$ be non-abelian simple groups ($n >= 0$), and let $H <= product_(i=1)^n Q_i$ be a subgroup such that:
   + every single-coordinate projection $H -> Q_i$ is surjective ($1 <= i <= n$), and
   + every pairwise projection $H -> Q_i times Q_j$ is surjective ($1 <= i < j <= n$).
@@ -616,7 +629,7 @@ We now establish the finite-product group-theoretic machinery needed to pass fro
   Put $A = product_(i=1)^n Q_i$ and $B = Q_(n+1)$, and view $H <= A times B$. By the induction hypothesis applied to the projection of $H$ onto $A$, the projections $H -> A$ and $H -> B$ are both surjective.
 
   Let $N_2 := {b in B : (1, b) in H} ⊴ B$. Since $B$ is simple, either $N_2 = B$ or $N_2 = {1}$.
-  If $N_2 = B$, then as in Lemma 4.1, for any $(a, b) in A times B$ we pick $(a, b_0) in H$ and multiply by $(1, b_0^(-1) b) in H$ to get $(a, b) in H$, so $H = A times B$.
+  If $N_2 = B$, then as in Lemma 4.1(2), for any $(a, b) in A times B$ we pick $(a, b_0) in H$ and multiply by $(1, b_0^(-1) b) in H$ to get $(a, b) in H$, so $H = A times B$.
 
   Suppose for contradiction that $N_2 = {1}$. Then for each $a in A$ there exists a unique $phi(a) in B$ with $(a, phi(a)) in H$, defining a surjective homomorphism $phi : A -> B$.
   For each $1 <= i <= n$, let $iota_i : Q_i -> A$ be the $i$-th coordinate inclusion and put $K_i := im(phi compose iota_i) <= B$. Since $iota_(i)(Q_i) ⊴ A$ and $phi$ is surjective, $K_i ⊴ B$, so simplicity of $B$ forces $K_i = {1}$ or $K_i = B$.
@@ -628,7 +641,7 @@ We now establish the finite-product group-theoretic machinery needed to pass fro
 ]
 
 #thm-env("Lemma", title: [Commutator lifting for perfect central extensions])[
-  Let $S_1, dots, S_n$ be perfect groups, and for each $i$ let $Z_i <= Z(S_i)$ be a central subgroup with quotient $pi_i : S_i -> S_i \/ Z_i$. If $H <= product_(i=1)^n S_i$ maps surjectively onto $product_(i=1)^n (S_i \/ Z_i)$, then $H = product_(i=1)^n S_i$.
+  Let $S_1, dots, S_n$ be perfect groups ($n >= 0$), and for each $i$ let $Z_i <= Z(S_i)$ be a central subgroup with quotient $pi_i : S_i -> S_i \/ Z_i$. If $H <= product_(i=1)^n S_i$ maps surjectively onto $product_(i=1)^n (S_i \/ Z_i)$, then $H = product_(i=1)^n S_i$.
 ]
 #proof[
   Let $a, b in product_(i=1)^n S_i$ be arbitrary. By surjectivity onto the quotient product, there exist $h_1, h_2 in H$ and $z_1, z_2 in product_(i=1)^n Z_i$ such that $a = h_1 z_1$ and $b = h_2 z_2$. Because $z_1, z_2$ are central, all central factors cancel in the commutator:
@@ -644,7 +657,7 @@ We now establish the finite-product group-theoretic machinery needed to pass fro
 ]
 #proof[
   Let $overline(H) <= product_(lambda in Lambda) PSL2(bb(F)_(p_lambda))$ be the image of $H$ under the coordinatewise projection $pi_lambda$. Each $PSL2(bb(F)_(p_lambda))$ is non-abelian simple (Proposition 2.2), and single-coordinate projections of $overline(H)$ are surjective by (1).
-  For distinct $lambda != mu$: if $p_lambda = p_mu$, pairwise surjectivity of $overline(H)$ onto $PSL2(bb(F)_(p_lambda)) times PSL2(bb(F)_(p_mu))$ follows from (2); if $p_lambda != p_mu$, then $PSL2(bb(F)_(p_lambda)) tilde.equiv.not PSL2(bb(F)_(p_mu))$ by Lemma 2.3, so pairwise surjectivity holds automatically by Lemma 4.1.
+  For distinct $lambda != mu$: if $p_lambda = p_mu$, pairwise surjectivity of $overline(H)$ onto $PSL2(bb(F)_(p_lambda)) times PSL2(bb(F)_(p_mu))$ follows from (2); if $p_lambda != p_mu$, then $PSL2(bb(F)_(p_lambda)) tilde.equiv.not PSL2(bb(F)_(p_mu))$ by Lemma 2.3, so pairwise surjectivity holds automatically by Lemma 4.1(2).
   Hence Proposition 4.2 gives $overline(H) = product_(lambda in Lambda) PSL2(bb(F)_(p_lambda))$. Since each $SL2(bb(F)_(p_lambda))$ is perfect (Lemma 2.1) with central kernel ${plus.minus I}$, Lemma 4.3 concludes $H = product_(lambda in Lambda) SL2(bb(F)_(p_lambda))$.
 ]
 
@@ -687,13 +700,13 @@ Note that $det(k_(d)(r)) = 1 - p^(2r) equiv 1 (mod p^(r+1))$ because $2r >= r + 
 #proof[
   (1) Any $g in K_r$ satisfies $g equiv I (mod p^r)$, so $g = I + p^r A$ in $M_2(bb(Z) \/ p^(r+1) bb(Z))$. Since $p^(2r) = 0$ in $bb(Z) \/ p^(r+1) bb(Z)$, multiplication in $K_r$ is additive:
   $ (I + p^r A)(I + p^r B) = I + p^r (A + B), $
-  showing immediately that $K_r$ is abelian. Expanding $1 = det(I + p^r A) = 1 + p^r (a_(11) + a_(22))$ gives $p^r a_(22) = -p^r a_(11)$. Writing $a_(11), a_(12), a_(21)$ as residues in ${0, dots, p - 1}$, we obtain
+  showing immediately that $K_r$ is abelian. Expanding $1 = det(I + p^r A) = 1 + p^r (a_(11) + a_(22))$ gives $p^r a_(22) = -p^r a_(11)$. Since $p^r a_(i j)$ in $bb(Z) \/ p^(r+1) bb(Z)$ depends only on $a_(i j) mod p$, we may replace $a_(11), a_(12), a_(21)$ by their canonical representatives in ${0, dots, p - 1}$ and obtain
   $ I + p^r A = k_+(r)^(a_(12)) dot.c k_-(r)^(a_(21)) dot.c k_(d)(r)^(a_(11)) in chevron.l k_+(r), k_-(r), k_(d)(r) chevron.r. $
 
   (2) We induct on $r >= 1$. For $r = 1$, $ker(red_(1, 1)) = {I}$ is trivial, hence solvable. For $r >= 1$, the restriction of $red_(r, r+1)$ to $ker(red_(1, r+1))$ has kernel $K_r$ (abelian, hence solvable by (1)) and image contained in $ker(red_(1, r))$ (solvable by the induction hypothesis). Since an extension of a solvable group by a solvable group is solvable, $ker(red_(1, r+1))$ is solvable.
 ]
 
-#thm-env("Proposition", title: [Serre's lifting lemma for $p >= 5$])[
+#thm-env("Proposition", title: [Serre's lifting lemma for $p >= 5$; cf. #cit("Ser68"), IV-23, Lemma 3])[
   Let $p >= 5$ be a prime and $r >= 1$. If $H <= SL2(bb(Z) \/ p^r bb(Z))$ satisfies $red_(1, r)(H) = SL2(Fp)$, then $H = SL2(bb(Z) \/ p^r bb(Z))$.
 ]
 #proof[
@@ -761,14 +774,14 @@ We now lift simultaneous mod-$p$ surjectivity across arbitrarily many coordinate
   First, let $L_A <= A$ be the projection of $L$ onto $A$. For any $y in SL2(bb(F)_(p_mu))$, the mod-$p$ surjectivity hypothesis on $H$ produces $g in H$ whose $mu$-th coordinate reduces to $y$ modulo $p_mu$ and whose $lambda$-th coordinate reduces to $I$ modulo $p_lambda$ for every $lambda != mu$. By definition of $B$, this element $g$ lies in $L$, so $red_(1, r_mu)(L_A) = SL2(bb(F)_(p_mu))$. By Serre's lifting lemma (Proposition 5.2), $L_A = A$; i.e., $L$ projects surjectively onto $A$.
 
   Second, let $B' <= B$ be the projection of $L$ onto $B$, so $L <= A times B'$ projects surjectively onto both $A$ and $B'$. By Lemma 5.1(2), $B$ is a finite product of solvable groups, hence solvable, and therefore its subgroup $B'$ is solvable.
-  Let $N_1 = {a in A : (a, 1) in L} ⊴ A$ and $N_2 = {b in B' : (1, b) in L} ⊴ B'$. By Goursat's lemma,
+  Let $N_1 = {a in A : (a, 1) in L} ⊴ A$ and $N_2 = {b in B' : (1, b) in L} ⊴ B'$. By Goursat's lemma (Lemma 4.1(1)),
   $ A \/ N_1 tilde.equiv B' \/ N_2. $
   On the one hand, $A$ is perfect (Corollary 5.3), so its quotient $A \/ N_1$ is perfect. On the other hand, $B'$ is solvable, so its quotient $B' \/ N_2$ is solvable. A group that is simultaneously perfect and solvable must be trivial (its derived series is constant yet reaches ${1}$). Thus $A \/ N_1 = {1}$, so $N_1 = A$. This means $A times {1} <= L <= H$, i.e., $iota_(mu)(A) <= H$. Since $mu in Lambda$ was arbitrary, $H = product_(lambda in Lambda) SL2(bb(Z) \/ p_lambda^(r_lambda) bb(Z))$.
 ]
 
 #proof(title: "Proof of Theorem 2(C)")[
   First we verify that $G_(Kab) = overline([GK, GK]) <= ker(chi_(cyc,p))$ for every prime $p$.
-  Since $I$ is nonempty, pick any $i_0 in I$. By the Weil-pairing determinant identity,
+  Since $I$ is nonempty, pick any $i_0 in I$. (Note that if $I = emptyset$, the target product is a one-point group and Theorem 2 holds vacuously; assuming $I != emptyset$ lets us deduce continuity of the shared character $chi_(cyc,p)$ directly from $det compose rho_(i_0, p)$, matching `hI : Nonempty I` in the Lean formalization.) By the Weil-pairing determinant identity,
   $ chi_(cyc,p)(s) = det(rho_(i_0, p)(s)) = rho_(i_0, p)(s)_(11) rho_(i_0, p)(s)_(22) - rho_(i_0, p)(s)_(12) rho_(i_0, p)(s)_(21), $
   which is continuous on $GK$ (because each entry of $rho_(i_0, p)$ is continuous). Hence $ker(chi_(cyc,p)) = chi_(cyc,p)^(-1)({1})$ is a closed subgroup of $GK$. Because $Zp^times$ is abelian, $[GK, GK] <= ker(chi_(cyc,p))$, and taking Krull closures gives $G_(Kab) = overline([GK, GK]) <= ker(chi_(cyc,p))$. Thus for every $i in I$ and every prime $p$, $rho_(i,p)$ restricts to a continuous homomorphism $rho_(i,p)^ab : G_(Kab) -> SL2(Zp)$.
 
@@ -788,7 +801,7 @@ We now lift simultaneous mod-$p$ surjectivity across arbitrarily many coordinate
 
 = Profinite Compactness Lifting and Proof of Theorem 2(D)
 
-To pass from arbitrary finite subsets of curves and primes (Theorem 2(C)) to the entire --- possibly uncountable --- adelic product over $I times cal(P)_(> B(d))$, we use a clean compactness-and-density principle for the Tychonoff product topology.
+To pass from arbitrary finite subsets of curves and primes (Theorem 2(C)) to the full infinite adelic product over $I times cal(P)_(> B(d))$, we use a clean compactness-and-density principle for the Tychonoff product topology. (Note that because a number field $K$ is countable, any pairwise non-$Kbar$-isogenous family of elliptic curves over $K$ satisfies $|I| <= aleph_0$, so $I times cal(P)_(> B(d))$ is countably infinite; the abstract compactness principle Proposition 6.1 below, however, requires no countability assumption on $I$.)
 
 #thm-env("Proposition", title: [Profinite density-to-surjectivity principle])[
   Let $Gamma$ be a compact topological group, let $I$ be an arbitrary (finite or infinite) index set, and let $P$ be any set of primes. Equip each $SL2(Zp) subset.eq M_2(Zp)$ with the subspace topology inherited from the product #box[$p$-adic] topology on $M_2(Zp) tilde.equiv Zp^4$, and equip
@@ -835,7 +848,7 @@ To pass from arbitrary finite subsets of curves and primes (Theorem 2(C)) to the
 
 Every theorem, proposition, lemma, and corollary in Sections 2--6 has been formally verified in Lean 4 (`leanprover/lean4:v4.34.1`, pinned to `constantterm/gln`'s exact Mathlib commit `d13f23b723b8a846827a245b89c10fc7d3f11612`) in the open-source repository `AkairoMono/uniform-adelic-open-image` (`v1.0.0`, archived at `doi:10.5281/zenodo.25765020` #cit("Aka26")).
 
-The external hypotheses (SU) and (UB) are copied verbatim from `constantterm/gln` #cit("Gln26") in `UniformOpenImage/GlnStatements.lean` and passed explicitly as theorem parameters rather than declared as Lean `axiom`s. Likewise, the standard algebraic-geometry and Weil-pairing bridge of Section 1.2 is packaged as the explicit structure parameter `EllipticFamilyData` in `UniformOpenImage/MainTheorem.lean`; constructing an instance of `EllipticFamilyData` directly from arbitrary Weierstrass curve models is not formalized in the repository, so the Lean proofs of Theorems 1 and 2 are conditional on this standard bridge in addition to Hypotheses (SU) and (UB). An automated GitHub Actions CI pipeline builds the full library, scans all source files to ensure the absence of `sorry`, `admit`, `axiom`, `native_decide`, and `unsafe`, and runs `UniformOpenImage/AxiomsCheck.lean` to verify via `#print axioms` that all 28 exported theorems depend exclusively on Lean's three standard foundations `[propext, Classical.choice, Quot.sound]`.
+The external hypotheses (SU) and (UB) are copied verbatim from `constantterm/gln` #cit("Gln26") in `UniformOpenImage/GlnStatements.lean` and passed explicitly as theorem parameters rather than declared as Lean `axiom`s. Likewise, the standard algebraic-geometry and Weil-pairing bridge of Section 1.2 is packaged as the explicit structure parameter `EllipticFamilyData` in `UniformOpenImage/MainTheorem.lean`; constructing an instance of `EllipticFamilyData` directly from arbitrary Weierstrass curve models is not formalized in the repository, so the Lean proofs of Theorems 1 and 2 are conditional on this standard bridge in addition to Hypotheses (SU) and (UB). An automated GitHub Actions CI pipeline builds the full library, scans all source files to ensure the absence of `sorry`, `admit`, `axiom`, `native_decide`, and `unsafe`, and runs `UniformOpenImage/AxiomsCheck.lean` to audit 28 top-level theorems via `#print axioms`, verifying that every theorem depends exclusively on Lean's three standard foundations `[propext, Classical.choice, Quot.sound]`. Table 1 lists the corresponding Lean 4 declarations (including supporting lemmas) for every numbered result in Sections 2--6.
 
 #figure(
   {
@@ -855,18 +868,18 @@ The external hypotheses (SU) and (UB) are copied verbatim from `constantterm/gln
       [Lemma 2.4], [`SL2Theory.lean`], [`scalar_of_conj_SL2_eq_pm`],
       [Proposition 2.5], [`SL2Theory.lean`], [`aut_PSL2_eq_conj_GL2`],
       [Lemma 3.1], [`MainTheorem.lean`], [`exists_finiteGalois_factor`, `single_SL2_surj_on_ker`, \ `single_surj_of_strongUniformity`],
-      [Lemma 3.2], [`FreyMazur.lean`], [`uniform_mod_p_tate_lift`, \ `uniform_higher_dim_frey_mazur`],
+      [Lemma 3.2], [`FreyMazur.lean`], [`uniform_mod_p_tate_lift` (invoked with `hFinKer` \ via `uniform_higher_dim_frey_mazur`)],
       [Proposition 3.3], [`FreyMazur.lean`], [`quadratic_twist_descent_of_not_pair_surj`],
       [*Theorem 1*], [`MainTheorem.lean`], [`EllipticFamilyData.uniform_pairwise_SL2_surj`],
       [Lemma 4.1, Prop. 4.2], [`GoursatRibet.lean`], [`goursat_simple_pair`, `ribet_simple_pi`],
       [Lemma 4.3, Cor. 4.4], [`GoursatRibet.lean`], [`eq_top_of_perfect_and_central_quotient_surj`, \ `ribet_SL2_pi`],
-      [Lemma 5.1, Prop. 5.2, \ Corollary 5.3], [`SerreLifting.lean`], [`isSolvable_ker_reduceSLOne`, `serre_lifting`, \ `commutator_SL2_pow_eq_top`],
+      [Lemma 5.1, Prop. 5.2, \ Corollary 5.3], [`SerreLifting.lean`], [`ker_reduceSL_eq_closure`, `comm_ker_reduceSL`, \ `isSolvable_ker_reduceSLOne`, `serre_lifting`, \ `commutator_SL2_pow_eq_top`],
       [Proposition 5.4], [`GoursatRibet.lean`], [`multi_prime_serre_lifting`],
       [Proposition 6.1], [`GoursatRibet.lean`], [`adelic_surjective_of_finite_mod_pow_surj`],
       [*Theorem 2 (A--D)*], [`MainTheorem.lean`], [`uniform_joint_SL2_mod_p_ker_surj`, \ `uniform_joint_SL2_mod_p_commutator_surj`, \ `uniform_joint_GL2_fibered_surj`, \ `uniform_multi_prime_pow_surj`, \ `uniform_infinite_adelic_surj`],
     )
   },
-  caption: [Exact correspondence between results proved in this paper and formally verified Lean 4 declarations in `UniformOpenImage` (`v1.0.0`).],
+  caption: [Correspondence between numbered results in Sections 2--6 and verified Lean 4 declarations in `UniformOpenImage` (`v1.0.0`).],
 )
 
 // ============================================================================
@@ -898,6 +911,10 @@ The external hypotheses (SU) and (UB) are copied verbatim from `constantterm/gln
 
 #bib-item("Rib75")[
   K. A. Ribet, #emph[On $l$-adic representations attached to modular forms], Invent. Math. #strong[28] (1975), 245--275.
+]
+
+#bib-item("Rib76")[
+  K. A. Ribet, #emph[Galois action on division points of Abelian varieties with real multiplications], Amer. J. Math. #strong[98] (1976), no. 3, 751--804.
 ]
 
 #bib-item("Ser68")[
