@@ -1,6 +1,7 @@
 # Uniform Large-Prime Adelic $\mathrm{SL}_2$ Surjectivity for Arbitrary Products of Elliptic Curves (Lean 4)
 
 [![Lean 4 CI](https://github.com/AkairoMono/uniform-adelic-open-image/actions/workflows/ci.yml/badge.svg)](https://github.com/AkairoMono/uniform-adelic-open-image/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25765020.svg)](https://doi.org/10.5281/zenodo.25765020)
 
 A `sorry`-free, custom-axiom-free **Lean 4** formalization deriving a **$k$-independent and curve-independent uniform large-prime adelic $\mathrm{SL}_2$ surjectivity theorem for arbitrary (finite and infinite) products of non-CM, pairwise non-$\overline{K}$-isogenous elliptic curves**, **conditionally on two statements from [`constantterm/gln`](https://github.com/constantterm/gln)** (at commit `2e2c0bfdd88e`; see also [`AndrewVSutherland/alpoge-anon-claude`](https://github.com/AndrewVSutherland/alpoge-anon-claude)):
 
