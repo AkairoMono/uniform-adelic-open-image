@@ -1,0 +1,35 @@
+import UniformOpenImage
+
+#print axioms UniformOpenImage.SL2Theory.closure_uPlus_uMinus_eq_top
+#print axioms UniformOpenImage.SL2Theory.commutator_SL2_eq_top
+#print axioms UniformOpenImage.SL2Theory.normal_subgroup_SL2_dichotomy
+#print axioms UniformOpenImage.SL2Theory.isSimpleGroup_PSL2
+#print axioms UniformOpenImage.SL2Theory.card_SL2_zmod
+#print axioms UniformOpenImage.SL2Theory.card_PSL2_zmod
+#print axioms UniformOpenImage.SL2Theory.not_mulEquiv_PSL2_of_ne
+#print axioms UniformOpenImage.SL2Theory.scalar_of_conj_SL2_eq_pm
+#print axioms UniformOpenImage.SL2Theory.aut_PSL2_eq_conj_GL2
+
+#print axioms UniformOpenImage.SerreLifting.isSolvable_ker_reduceSLOne
+#print axioms UniformOpenImage.SerreLifting.serre_lifting
+#print axioms UniformOpenImage.SerreLifting.commutator_SL2_pow_eq_top
+#print axioms UniformOpenImage.SerreLifting.reduceSL_surjective
+
+#print axioms UniformOpenImage.GoursatRibet.goursat_simple_pair
+#print axioms UniformOpenImage.GoursatRibet.ribet_simple_pi
+#print axioms UniformOpenImage.GoursatRibet.eq_top_of_perfect_and_central_quotient_surj
+#print axioms UniformOpenImage.GoursatRibet.ribet_SL2_pi
+#print axioms UniformOpenImage.GoursatRibet.multi_prime_serre_lifting
+#print axioms UniformOpenImage.GoursatRibet.adelic_surjective_of_finite_mod_pow_surj
+
+#print axioms UniformOpenImage.FreyMazur.uniform_mod_p_tate_lift
+#print axioms UniformOpenImage.FreyMazur.uniform_higher_dim_frey_mazur
+#print axioms UniformOpenImage.FreyMazur.uniform_higher_dim_irreducibility
+#print axioms UniformOpenImage.FreyMazur.quadratic_twist_descent_of_not_pair_surj
+
+#print axioms UniformOpenImage.MainTheorem.EllipticFamilyData.uniform_pairwise_SL2_surj
+#print axioms UniformOpenImage.MainTheorem.EllipticFamilyData.uniform_joint_SL2_mod_p_ker_surj
+#print axioms UniformOpenImage.MainTheorem.EllipticFamilyData.uniform_joint_SL2_mod_p_commutator_surj
+#print axioms UniformOpenImage.MainTheorem.EllipticFamilyData.uniform_joint_GL2_fibered_surj
+#print axioms UniformOpenImage.MainTheorem.EllipticFamilyData.uniform_multi_prime_pow_surj
+#print axioms UniformOpenImage.MainTheorem.EllipticFamilyData.uniform_infinite_adelic_surj
