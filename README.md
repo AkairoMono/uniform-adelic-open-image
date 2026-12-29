@@ -1,7 +1,10 @@
 # Uniform Large-Prime Adelic $\mathrm{SL}_2$ Surjectivity for Arbitrary Products of Elliptic Curves (Lean 4)
 
 [![Lean 4 CI](https://github.com/AkairoMono/uniform-adelic-open-image/actions/workflows/ci.yml/badge.svg)](https://github.com/AkairoMono/uniform-adelic-open-image/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25765020.svg)](https://doi.org/10.5281/zenodo.25765020)
+[![Preprint DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25766305.svg)](https://doi.org/10.5281/zenodo.25766305)
+[![Software DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25765020.svg)](https://doi.org/10.5281/zenodo.25765020)
+
+> **Paper (Preprint, 17 pp.)**: [**Read PDF**](paper/uniform_adelic_sl2_surjectivity.pdf) · [Typst source](paper/uniform_adelic_sl2_surjectivity.typ) · [Zenodo Preprint (`doi:10.5281/zenodo.25766305`)](https://doi.org/10.5281/zenodo.25766305)
 
 A `sorry`-free, custom-axiom-free **Lean 4** formalization deriving a **$k$-independent and curve-independent uniform large-prime adelic $\mathrm{SL}_2$ surjectivity theorem for arbitrary (finite and infinite) products of non-CM, pairwise non-$\overline{K}$-isogenous elliptic curves**, **conditionally on two statements from [`constantterm/gln`](https://github.com/constantterm/gln)** (at commit `2e2c0bfdd88e`; see also [`AndrewVSutherland/alpoge-anon-claude`](https://github.com/AndrewVSutherland/alpoge-anon-claude)):
 
@@ -48,8 +51,8 @@ Assuming `StrongUniformity`, `AbelianUniformBounds.Galois`, and `EllipticFamilyD
 ## Comparison with Multi-Curve Open Image Literature
 
 - **Serre (1972)** proved single-curve non-uniform open image; **Ribet (1975)** proved finite-product non-uniform open image.
-- **Lombardo (2016)** proved an effective multi-curve open image bound, where the prime threshold depends on both the **individual curves** (Faltings height) and the **number of curves $k$**.
-- **Mayle–Wang (2024/2025)** proved GRH-conditional effective bounds, which still depend on the **conductors** and **$k$**.
+- **Lombardo (2016)** (*J. Number Theory* **168**, 386–412) proved unconditional effective bounds for finite products of elliptic curves (both for the global adelic index and for exceptional primes), depending on the **individual curves** (Faltings heights) and, notably in the index bound, on the **number of curves $k$**.
+- **Mayle–Wang (2025)** (*J. Number Theory* **274**, 140–179; arXiv:2212.11472) proved GRH-conditional effective bounds for products of principally polarized abelian varieties (in particular, products of elliptic curves), depending on the **conductors** of the factors and on **$k$**.
 - Conditionally on `StrongUniformity` and `AbelianUniformBounds.Galois`, the threshold $B(d)$ here is **independent of the curves $E_i$, the field $K$ (given $[K:\mathbb{Q}] \le d$), and the cardinality $|I|$**, yielding simultaneous large-prime $\mathrm{SL}_2(\mathbb{Z}_p)$ surjectivity even for **infinite** families of elliptic curves.
 
 ---
@@ -75,6 +78,7 @@ We explicitly separate what is taken as hypothesis versus what is formally prove
 
 | File | Contents |
 |---|---|
+| [`paper/uniform_adelic_sl2_surjectivity.pdf`](paper/uniform_adelic_sl2_surjectivity.pdf) | Companion preprint (17 pp., archived at [`doi:10.5281/zenodo.25766305`](https://doi.org/10.5281/zenodo.25766305)) and [Typst source](paper/uniform_adelic_sl2_surjectivity.typ) |
 | [`UniformOpenImage/GlnStatements.lean`](UniformOpenImage/GlnStatements.lean) | Verbatim `StrongUniformity` & `AbelianUniformBounds.Galois` definitions from `constantterm/gln` |
 | [`UniformOpenImage/SL2Theory.lean`](UniformOpenImage/SL2Theory.lean) | Self-contained theory of $\mathrm{SL}_2(\mathbb{F}_p)$, $\mathrm{PSL}_2(\mathbb{F}_p)$, and $\operatorname{Aut}(\mathrm{PSL}_2(\mathbb{F}_p)) \cong \mathrm{PGL}_2(\mathbb{F}_p)$ |
 | [`UniformOpenImage/SerreLifting.lean`](UniformOpenImage/SerreLifting.lean) | Congruence kernels, solvability, Serre's Lifting Lemma, perfection of $\mathrm{SL}_2(\mathbb{Z}/p^r\mathbb{Z})$ |
